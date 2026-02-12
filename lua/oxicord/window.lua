@@ -12,6 +12,9 @@ function M.create_float()
     local width, height, row, col = calculate_dimensions()
     
     local buf = vim.api.nvim_create_buf(false, true)
+    vim.api.nvim_buf_set_option(buf, "filetype", "terminal")
+    vim.api.nvim_buf_set_option(buf, "bufhidden", "wipe")
+    
     local win = vim.api.nvim_open_win(buf, true, {
         relative = "editor",
         width = width,
@@ -19,13 +22,23 @@ function M.create_float()
         row = row,
         col = col,
         style = "minimal",
-        border = "rounded"
+        border = "rounded",
+        title = " Oxicord ",
+        title_pos = "center"
     })
     
     return buf, win
 end
 
 function M.setup_terminal(buf, win, binary)
+    if vim.fn.executable(binary) == 0 then
+        vim.api.nvim_err_writeln("Binary '" .. binary .. "' not found")
+        if vim.api.nvim_win_is_valid(win) then
+            vim.api.nvim_win_close(win, true)
+        end
+        return
+    end
+    
     vim.fn.termopen(binary, {
         on_exit = function(_, exit_code, _)
             if vim.api.nvim_win_is_valid(win) then

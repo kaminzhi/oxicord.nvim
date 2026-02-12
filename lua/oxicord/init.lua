@@ -8,8 +8,14 @@ local config = {
 }
 
 function M.toggle()
-    local buf, win = window.create_float()
-    window.setup_terminal(buf, win, config.binary)
+    local success, result = pcall(function()
+        local buf, win = window.create_float()
+        window.setup_terminal(buf, win, config.binary)
+    end)
+    
+    if not success then
+        vim.api.nvim_err_writeln("Failed to open oxicord: " .. result)
+    end
 end
 
 function M.setup(opts)
