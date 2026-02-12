@@ -1,12 +1,10 @@
-# oxicord.nvim
-
 [Oxicord](https://github.com/linuxmobile/oxicord) in [Neovim](https://github.com/neovim/neovim)
 
 ## Installation
 
 ```lua
 {
-  "kamin/oxicord.nvim",
+  "kaminzhi/oxicord.nvim",
   config = function()
     require("oxicord").setup()
   end
