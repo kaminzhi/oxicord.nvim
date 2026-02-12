@@ -28,11 +28,10 @@ end
 function M.setup_terminal(buf, win, binary)
     vim.fn.termopen(binary, {
         on_exit = function(_, exit_code, _)
-            if exit_code == 0 then
-                if vim.api.nvim_win_is_valid(win) then
-                    vim.api.nvim_win_close(win, true)
-                end
-            else
+            if vim.api.nvim_win_is_valid(win) then
+                vim.api.nvim_win_close(win, true)
+            end
+            if exit_code ~= 0 then
                 vim.api.nvim_err_writeln("Oxicord exited with code " .. exit_code)
             end
         end

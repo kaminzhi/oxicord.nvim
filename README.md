@@ -1,6 +1,6 @@
 # oxicord.nvim
 
-Neovim plugin for oxicord terminal interface.
+[Oxicord](https://github.com/linuxmobile/oxicord) in [Neovim](https://github.com/neovim/neovim)
 
 ## Installation
 
@@ -31,4 +31,3 @@ require("oxicord").setup({
 ## Controls
 
 - `<Esc><Esc>` - close window
-- Window auto-closes when oxicord exits
